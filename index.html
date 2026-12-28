@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07111f" />
+    <title>فجر قهرمانان | بازی استراتژیک</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect rx=%2220%22 width=%22100%22 height=%22100%22 fill=%22%2307111f%22/><text x=%2250%22 y=%2268%22 text-anchor=%22middle%22 font-size=%2260%22 fill=%22%23ffc84a%22>ف</text></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">ف</span>
+          <div>
+            <strong>فجر قهرمانان</strong>
+            <small>نبرد قلمروها</small>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="soundButton" type="button" aria-label="قطع صدا">◖◗</button>
+          <button class="icon-button" id="helpButton" type="button" aria-label="راهنمای بازی">؟</button>
+        </div>
+      </header>
+
+      <section class="game-layout">
+        <aside class="player-panel player-one">
+          <div class="player-heading">
+            <div class="avatar avatar-blue">۱</div>
+            <div>
+              <span>بازیکن آبی</span>
+              <strong id="blueScore">۰ قلمرو</strong>
+            </div>
+          </div>
+          <div class="resource">
+            <span>نیروی در دسترس</span>
+            <strong id="bluePower">۱۰</strong>
+          </div>
+          <div class="turn-badge" id="blueTurn">نوبت شما</div>
+        </aside>
+
+        <section class="board-area">
+          <div class="game-status">
+            <span id="roundLabel">دور ۱</span>
+            <strong id="statusText">جایگاه خود را انتخاب کنید</strong>
+          </div>
+          <div class="board" id="board" aria-label="صفحه بازی"></div>
+          <div class="board-footer">
+            <span><i class="dot blue-dot"></i> قلمرو آبی</span>
+            <span><i class="dot red-dot"></i> قلمرو قرمز</span>
+          </div>
+        </section>
+
+        <aside class="player-panel player-two">
+          <div class="player-heading">
+            <div class="avatar avatar-red">۲</div>
+            <div>
+              <span>بازیکن قرمز</span>
+              <strong id="redScore">۰ قلمرو</strong>
+            </div>
+          </div>
+          <div class="resource">
+            <span>نیروی در دسترس</span>
+            <strong id="redPower">۱۰</strong>
+          </div>
+          <div class="turn-badge inactive" id="redTurn">منتظر بمانید</div>
+        </aside>
+      </section>
+    </main>
+
+    <dialog id="helpDialog">
+      <button class="dialog-close" id="closeHelp" type="button" aria-label="بستن">×</button>
+      <span class="dialog-kicker">راهنمای نبرد</span>
+      <h2>چگونه برنده شویم؟</h2>
+      <p>هر بازیکن به‌نوبت دو نیروی خود را روی خانه‌های خالی می‌گذارد. هر سه یا بیشتر خانه در همسایگی افقی و عمودی، منطقه‌ای را به شما اختصاص می‌دهد.</p>
+      <div class="rules">
+        <div><b>۱</b><span>در هر نوبت یک خانه را انتخاب کنید.</span></div>
+        <div><b>۲</b><span>خانه‌های همسایه بیشترین تعداد را تصاحب کنید.</span></div>
+        <div><b>۳</b><span>بعد از ۳ دور، صاحب قلمرو بیشتر برنده است.</span></div>
+      </div>
+      <button class="primary-button" id="startGame" type="button">شروع نبرد</button>
+    </dialog>
+
+    <dialog id="resultDialog">
+      <span class="dialog-kicker">پایان نبرد</span>
+      <h2 id="resultTitle">پیروزی!</h2>
+      <p id="resultText"></p>
+      <button class="primary-button" id="restartGame" type="button">نبرد دوباره</button>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
